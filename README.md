@@ -195,7 +195,7 @@ hosted in this GitHub repository.
 
    ```kotlin
    dependencies {
-       implementation("com.logicui:photoeditkit:1.2.10")
+       implementation("com.logicui:photoeditkit:1.2.11")
    }
    ```
 
@@ -272,6 +272,7 @@ changes. `isNoChange` is true when every value is 0.
 | `CONTRAST` | −0.5 … 0.5 | |
 | `BLACK_POINT` | −1 … 1 | positive takes milky blacks to black and keeps the highlights; negative lifts black to a faded grey |
 | `SHADOW` | −1 … 1 | positive values lift shadow detail |
+| `FACE_LIGHT` | 0 … 1 | "Face Light": brightens the faces, by up to one stop at 1 and only as far as they are dark; the faces are found (BlazeFace) when the edit is rendered, then kept for that picture. Lift Shadows sets it on photos with a clearly dark face. Not for videos |
 | `HIGHLIGHT` | −1 … 1 | negative values recover bright detail; positive values push highlights up and clip them hard at white, one colour channel at a time, like an old camera sensor (a sky turns cyan before white) |
 | `SATURATION` | −1 … 1 | |
 | `VIBRANCE` | −1 … 1 | boosts muted colours while protecting skin tones, neutral greys, and already-vivid hues |
@@ -687,8 +688,9 @@ you use it: `@OptIn(UnstableApi::class)`.
 
 Get suggestions for the video's first frame, leaving out what video can't use
 (sharpening and noise reduction would shimmer from frame to frame, added noise
-would sit still over the moving picture, and Lo-Fi works across pixels, which the
-video's colour table can't hold; Digicam, an old stills camera's look, isn't offered):
+would sit still over the moving picture, Lo-Fi works across pixels, which the
+video's colour table can't hold, and Face Light would flicker where a face is
+found on one frame and missed on the next; Digicam, an old stills camera's look, isn't offered):
 
 ```kotlin
 val frame = MediaMetadataRetriever().use {
